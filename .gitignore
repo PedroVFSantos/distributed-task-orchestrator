@@ -1,0 +1,23 @@
+# Java/Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+bin/
+out/
+.idea/
+.vscode/
+*.class
+
+# C++/CMake
+**/build/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+*.o
+*.a
+*.so
+system-monitor
+
+# Infra
+.env
