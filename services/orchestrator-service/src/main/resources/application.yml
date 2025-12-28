@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: orchestrator-service
+
+  # Database Configuration (PostgreSQL)
+  datasource:
+    url: jdbc:postgresql://localhost:5432/orchestrator_db
+    username: user
+    password: password
+    driver-class-name: org.postgresql.Driver
+
+  # Messaging Configuration (RabbitMQ)
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+    listener:
+      simple:
+        retry:
+          enabled: true
+          initial-interval: 3000ms
+          max-attempts: 3
+          multiplier: 2.0 # Exponential backoff (Resilience!)
+
+  # Database Migrations
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+# Monitoring
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics
